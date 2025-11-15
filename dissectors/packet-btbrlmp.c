@@ -25,6 +25,7 @@
 
 #include <epan/packet.h>
 #include <epan/prefs.h>
+#include <epan/tfs.h>
 
 /* LMP opcodes */
 #define LMP_VSC 0
@@ -3775,11 +3776,11 @@ dissect_btbrlmp(tvbuff_t *tvb, packet_info *pinfo, proto_tree *tree)
 
 		eop = tvb_get_guint8(tvb, offset + 1);
 
-		col_append_str(pinfo->cinfo, COL_INFO, val_to_str(eop, ext_opcode, "Unknown Extended Opcode (%d)"));
+		col_append_str(pinfo->cinfo, COL_INFO, val_to_str_const(eop, ext_opcode, "Unknown Extended Opcode (%d)"));
 	}
 	else
 	{
-		col_append_str(pinfo->cinfo, COL_INFO, val_to_str(op, opcode, "Unknown Opcode (%d)"));
+		col_append_str(pinfo->cinfo, COL_INFO, val_to_str_const(op, opcode, "Unknown Opcode (%d)"));
 	}
 
 	/* see if we are being asked for details */
